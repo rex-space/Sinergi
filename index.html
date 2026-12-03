@@ -3,66 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Workspace Portal | App Hub</title>
+  <title>SINERGI | Enterprise App Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f8fafc;
+      background-color: #f4f6f9;
       background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
       background-size: 20px 20px;
     }
   </style>
 </head>
-<body class="min-h-screen text-slate-800 flex flex-col items-center py-8 sm:py-12 px-4">
+<body class="min-h-screen text-slate-800 flex flex-col">
 
-  <main class="w-full max-w-xl bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-3xl shadow-xl shadow-slate-200/50 p-6 sm:p-8">
-    
-    <!-- Header Profil -->
-    <div class="flex flex-col items-center text-center mb-6">
-      <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#b91c1c] to-[#dc2626] text-white flex items-center justify-center text-2xl font-bold shadow-lg shadow-red-600/20 mb-4 tracking-wider">
-        REX
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200/90 sticky top-0 z-10 shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand / Logo -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#b91c1c] to-[#dc2626] text-white flex items-center justify-center text-sm font-bold shadow-sm tracking-wider">
+          REX
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-slate-900 leading-tight">SINERGI Portal</h1>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Finance & Accounting Workspace Hub</p>
+        </div>
       </div>
-      <h1 class="text-xl font-bold text-slate-900 tracking-tight">Central App Portal</h1>
-      <p class="text-sm text-slate-500 mt-1 max-w-sm">
-        Akses cepat ke sistem monitoring operasional, otomasi keuangan, dan utilitas pribadi.
-      </p>
-    </div>
 
-    <!-- Search & Filter Bar -->
-    <div class="space-y-3 mb-6">
-      <div class="relative">
+      <!-- Search Bar di Header -->
+      <div class="relative w-full max-w-xs sm:max-w-sm">
         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
         <input 
           type="text" 
           id="searchInput" 
-          placeholder="Cari nama aplikasi atau fungsi..." 
-          class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#b91c1c]/20 focus:border-[#b91c1c] transition"
+          placeholder="Cari modul atau aplikasi..." 
+          class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-slate-100/80 border border-slate-200/80 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#b91c1c]/20 focus:border-[#b91c1c] transition"
         />
       </div>
+    </div>
+  </header>
 
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex gap-2 overflow-x-auto pb-1" id="categoryTabs">
-          <button data-cat="all" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#b91c1c] text-white transition">Semua</button>
-          <button data-cat="finance" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Finance & Ops</button>
-          <button data-cat="personal" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Personal</button>
-        </div>
-        <span id="appCount" class="text-[11px] font-medium text-slate-400 shrink-0"></span>
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    
+    <!-- Filter Kategori & Counter -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div class="flex gap-2 overflow-x-auto pb-1" id="categoryTabs">
+        <button data-cat="all" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#b91c1c] text-white shadow-xs transition">Semua Modul</button>
+        <button data-cat="finance" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Finance & Ops</button>
+        <button data-cat="personal" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Personal</button>
       </div>
+      <span id="appCount" class="text-xs font-medium text-slate-500 bg-white px-3 py-1 rounded-full border border-slate-200/80"></span>
     </div>
 
-    <!-- Daftar Kartu Aplikasi -->
-    <div id="appList" class="space-y-3">
-      <div class="text-center py-8 text-sm text-slate-400">Memuat daftar aplikasi...</div>
+    <!-- Grid Kartu Aplikasi (4 Kolom di Desktop, 2 Kolom di HP) -->
+    <div id="appList" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div class="col-span-full text-center py-12 text-sm text-slate-400">Memuat daftar aplikasi...</div>
     </div>
 
-    <!-- Footer -->
-    <footer class="mt-8 pt-5 border-t border-slate-100 text-center text-xs text-slate-400">
-      © <span id="year"></span> • Hosted on GitHub Pages
-    </footer>
   </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slate-400">
+    © <span id="year"></span> • SINERGI App Launcher
+  </footer>
 
   <script>
     let APPS_DATA = [];
@@ -75,15 +81,14 @@
 
     async function loadApps() {
       try {
-        // Tambahkan timestamp agar browser tidak menyimpan cache JSON lama saat Anda update
         const response = await fetch(`./apps.json?v=${Date.now()}`);
-        if (!response.ok) throw new Error("Gagal mengambil apps.json");
+        if (!response.ok) throw new Error("Gagal memuat apps.json");
         APPS_DATA = await response.json();
         renderApps();
       } catch (err) {
         appListEl.innerHTML = `
-          <div class="text-center py-8 px-4 rounded-2xl bg-red-50 border border-red-100 text-xs text-red-600">
-            Gagal memuat data aplikasi. Pastikan file <b>apps.json</b> berada di folder yang sama dan format JSON-nya valid.
+          <div class="col-span-full text-center py-8 px-4 rounded-xl bg-red-50 border border-red-100 text-xs text-red-600">
+            Gagal memuat data aplikasi. Pastikan file <b>apps.json</b> valid.
           </div>`;
       }
     }
@@ -92,35 +97,45 @@
       const keyword = searchInput.value.toLowerCase();
       const filtered = APPS_DATA.filter(app => {
         const matchCat = currentCategory === "all" || app.category === currentCategory;
-        const matchText = app.name.toLowerCase().includes(keyword) || app.desc.toLowerCase().includes(keyword);
+        const matchText = app.name.toLowerCase().includes(keyword) || (app.desc && app.desc.toLowerCase().includes(keyword));
         return matchCat && matchText;
       });
 
-      appCountEl.textContent = `${filtered.length} App`;
+      appCountEl.textContent = `${filtered.length} Aplikasi`;
 
       if (filtered.length === 0) {
-        appListEl.innerHTML = `<div class="text-center py-8 text-sm text-slate-400">Tidak ada aplikasi yang cocok.</div>`;
+        appListEl.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-slate-400">Tidak ada aplikasi yang cocok.</div>`;
         return;
       }
 
-      appListEl.innerHTML = filtered.map(app => `
-        <a href="${app.url}" target="_blank" rel="noopener noreferrer" 
-           class="group flex items-center justify-between p-4 rounded-2xl border border-slate-200/80 bg-white hover:border-[#b91c1c]/50 hover:shadow-md hover:shadow-red-900/5 transition-all duration-200">
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-red-50 text-slate-600 group-hover:text-[#b91c1c] flex items-center justify-center shrink-0 transition">
-              <i data-lucide="${app.icon || 'app-window'}" class="w-5 h-5"></i>
+      appListEl.innerHTML = filtered.map(app => {
+        // Jika ada properti "image" di apps.json, tampilkan gambar ilustrasi; jika tidak, tampilkan ikon Lucide besar
+        const visualContent = app.image
+          ? `<img src="${app.image}" alt="${app.name}" class="w-16 h-16 sm:w-20 sm:h-20 object-contain group-hover:scale-105 transition-transform duration-200" />`
+          : `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50 group-hover:bg-red-50/80 border border-slate-100 group-hover:border-red-100 text-slate-700 group-hover:text-[#b91c1c] flex items-center justify-center group-hover:scale-105 transition-all duration-200">
+               <i data-lucide="${app.icon || 'app-window'}" class="w-8 h-8 sm:w-9 sm:h-9 stroke-[1.75]"></i>
+             </div>`;
+
+        return `
+          <a href="${app.url}" target="_blank" rel="noopener noreferrer" title="${app.desc || app.name}"
+             class="group relative flex flex-col items-center justify-center text-center bg-white border border-slate-200/90 rounded-xl p-6 sm:p-7 min-h-[175px] hover:border-[#b91c1c]/60 hover:shadow-lg hover:shadow-slate-200/70 hover:-translate-y-0.5 transition-all duration-200">
+            
+            ${app.badge ? `
+              <span class="absolute top-3 right-3 px-2 py-0.5 text-[10px] font-semibold rounded-md bg-red-50 text-[#b91c1c] border border-red-100">
+                ${app.badge}
+              </span>
+            ` : ""}
+
+            <div class="mb-4 flex items-center justify-center">
+              ${visualContent}
             </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <h2 class="text-sm font-bold text-slate-900 group-hover:text-[#b91c1c] transition truncate">${app.name}</h2>
-                ${app.badge ? `<span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-red-50 text-[#b91c1c] border border-red-100">${app.badge}</span>` : ""}
-              </div>
-              <p class="text-xs text-slate-500 truncate mt-0.5">${app.desc}</p>
-            </div>
-          </div>
-          <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-300 group-hover:text-[#b91c1c] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0 ml-2"></i>
-        </a>
-      `).join("");
+
+            <h2 class="text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-[#b91c1c] transition line-clamp-2">
+              ${app.name}
+            </h2>
+          </a>
+        `;
+      }).join("");
 
       lucide.createIcons();
     }
@@ -130,11 +145,11 @@
     catButtons.forEach(btn => {
       btn.addEventListener("click", () => {
         catButtons.forEach(b => {
-          b.classList.remove("bg-[#b91c1c]", "text-white");
-          b.classList.add("bg-slate-100", "text-slate-600");
+          b.classList.remove("bg-[#b91c1c]", "text-white", "shadow-xs");
+          b.classList.add("bg-white", "border", "border-slate-200", "text-slate-600");
         });
-        btn.classList.remove("bg-slate-100", "text-slate-600");
-        btn.classList.add("bg-[#b91c1c]", "text-white");
+        btn.classList.remove("bg-white", "border", "border-slate-200", "text-slate-600");
+        btn.classList.add("bg-[#b91c1c]", "text-white", "shadow-xs");
         currentCategory = btn.dataset.cat;
         renderApps();
       });

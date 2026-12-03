@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace Portal | App Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col items-center py-8 sm:py-12 px-4">
+
+  <main class="w-full max-w-xl bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-3xl shadow-xl shadow-slate-200/50 p-6 sm:p-8">
+    
+    <!-- Header Profil -->
+    <div class="flex flex-col items-center text-center mb-6">
+      <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#b91c1c] to-[#dc2626] text-white flex items-center justify-center text-2xl font-bold shadow-lg shadow-red-600/20 mb-4 tracking-wider">
+        REX
+      </div>
+      <h1 class="text-xl font-bold text-slate-900 tracking-tight">Central App Portal</h1>
+      <p class="text-sm text-slate-500 mt-1 max-w-sm">
+        Akses cepat ke sistem monitoring operasional, otomasi keuangan, dan utilitas pribadi.
+      </p>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="space-y-3 mb-6">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input 
+          type="text" 
+          id="searchInput" 
+          placeholder="Cari nama aplikasi atau fungsi..." 
+          class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#b91c1c]/20 focus:border-[#b91c1c] transition"
+        />
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex gap-2 overflow-x-auto pb-1" id="categoryTabs">
+          <button data-cat="all" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#b91c1c] text-white transition">Semua</button>
+          <button data-cat="finance" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Finance & Ops</button>
+          <button data-cat="personal" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Personal</button>
+        </div>
+        <span id="appCount" class="text-[11px] font-medium text-slate-400 shrink-0"></span>
+      </div>
+    </div>
+
+    <!-- Daftar Kartu Aplikasi -->
+    <div id="appList" class="space-y-3">
+      <div class="text-center py-8 text-sm text-slate-400">Memuat daftar aplikasi...</div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-8 pt-5 border-t border-slate-100 text-center text-xs text-slate-400">
+      © <span id="year"></span> • Hosted on GitHub Pages
+    </footer>
+  </main>
+
+  <script>
+    let APPS_DATA = [];
+    let currentCategory = "all";
+
+    const appListEl = document.getElementById("appList");
+    const searchInput = document.getElementById("searchInput");
+    const catButtons = document.querySelectorAll(".cat-btn");
+    const appCountEl = document.getElementById("appCount");
+
+    async function loadApps() {
+      try {
+        // Tambahkan timestamp agar browser tidak menyimpan cache JSON lama saat Anda update
+        const response = await fetch(`./apps.json?v=${Date.now()}`);
+        if (!response.ok) throw new Error("Gagal mengambil apps.json");
+        APPS_DATA = await response.json();
+        renderApps();
+      } catch (err) {
+        appListEl.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-2xl bg-red-50 border border-red-100 text-xs text-red-600">
+            Gagal memuat data aplikasi. Pastikan file <b>apps.json</b> berada di folder yang sama dan format JSON-nya valid.
+          </div>`;
+      }
+    }
+
+    function renderApps() {
+      const keyword = searchInput.value.toLowerCase();
+      const filtered = APPS_DATA.filter(app => {
+        const matchCat = currentCategory === "all" || app.category === currentCategory;
+        const matchText = app.name.toLowerCase().includes(keyword) || app.desc.toLowerCase().includes(keyword);
+        return matchCat && matchText;
+      });
+
+      appCountEl.textContent = `${filtered.length} App`;
+
+      if (filtered.length === 0) {
+        appListEl.innerHTML = `<div class="text-center py-8 text-sm text-slate-400">Tidak ada aplikasi yang cocok.</div>`;
+        return;
+      }
+
+      appListEl.innerHTML = filtered.map(app => `
+        <a href="${app.url}" target="_blank" rel="noopener noreferrer" 
+           class="group flex items-center justify-between p-4 rounded-2xl border border-slate-200/80 bg-white hover:border-[#b91c1c]/50 hover:shadow-md hover:shadow-red-900/5 transition-all duration-200">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-slate-100 group-hover:bg-red-50 text-slate-600 group-hover:text-[#b91c1c] flex items-center justify-center shrink-0 transition">
+              <i data-lucide="${app.icon || 'app-window'}" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h2 class="text-sm font-bold text-slate-900 group-hover:text-[#b91c1c] transition truncate">${app.name}</h2>
+                ${app.badge ? `<span class="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-red-50 text-[#b91c1c] border border-red-100">${app.badge}</span>` : ""}
+              </div>
+              <p class="text-xs text-slate-500 truncate mt-0.5">${app.desc}</p>
+            </div>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-300 group-hover:text-[#b91c1c] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition shrink-0 ml-2"></i>
+        </a>
+      `).join("");
+
+      lucide.createIcons();
+    }
+
+    searchInput.addEventListener("input", renderApps);
+
+    catButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        catButtons.forEach(b => {
+          b.classList.remove("bg-[#b91c1c]", "text-white");
+          b.classList.add("bg-slate-100", "text-slate-600");
+        });
+        btn.classList.remove("bg-slate-100", "text-slate-600");
+        btn.classList.add("bg-[#b91c1c]", "text-white");
+        currentCategory = btn.dataset.cat;
+        renderApps();
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    loadApps();
+  </script>
+</body>
+</html>

@@ -3,76 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SINERGI | SCM-FAW Workspace Portal</title>
+  <title>SINERGI | SCM-FAW Enterprise Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      /* Lapisan overlay putih transparan di atas foto gedung agar kartu tetap kontras dan nyaman dibaca */
+      background-color: #0f172a;
+      /* Overlay gelap bergradasi agar gedung AMM IPT terlihat tegas & mewah */
       background-image: 
-        linear-gradient(to bottom, rgba(248, 250, 252, 0.82), rgba(241, 245, 249, 0.90)),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.72), rgba(15, 23, 42, 0.88)),
         url('./bg-warehouse.jpg');
       background-size: cover;
-      background-position: center top;
+      background-position: center 20%;
       background-attachment: fixed;
       background-repeat: no-repeat;
     }
+
+    /* Custom scrollbar halus */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 99px; }
   </style>
 </head>
-<body class="min-h-screen text-slate-800 flex flex-col">
+<body class="min-h-screen text-slate-800 flex flex-col antialiased selection:bg-[#b91c1c] selection:text-white">
 
-  <!-- Top Navigation Header (Glassmorphism) -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-10 shadow-xs">
+  <!-- Glassmorphic Dark Topbar -->
+  <header class="bg-slate-950/65 backdrop-blur-xl border-b border-white/10 sticky top-0 z-20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <!-- Brand / Logo -->
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#b91c1c] to-[#dc2626] text-white flex items-center justify-center text-sm font-bold shadow-sm tracking-wider">
+      
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#dc2626] via-[#b91c1c] to-[#7f1d1d] text-white flex items-center justify-center text-xs font-extrabold shadow-lg shadow-red-900/40 ring-1 ring-white/20 tracking-wider">
           AMM
         </div>
         <div>
-          <h1 class="text-base font-bold text-slate-900 leading-tight">SINERGI Portal</h1>
-          <p class="text-[11px] text-slate-600 hidden sm:block">SCM-FAW Dept • AMM Site IPT</p>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base font-bold text-white tracking-tight leading-none">SINERGI</h1>
+            <span class="px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-red-500/20 text-red-300 border border-red-400/30 rounded">Portal</span>
+          </div>
+          <p class="text-[11px] text-slate-300/80 mt-1 hidden sm:block">SCM-FAW Dept • Jobsite Indonesia Pratama Tabang</p>
         </div>
       </div>
 
-      <!-- Search Bar di Header -->
+      <!-- Search Bar Modern -->
       <div class="relative w-full max-w-xs sm:max-w-sm">
         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
         <input 
           type="text" 
           id="searchInput" 
-          placeholder="Cari modul atau aplikasi..." 
-          class="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-white/90 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#b91c1c]/20 focus:border-[#b91c1c] transition"
+          placeholder="Cari aplikasi atau fungsi... (Tekan /)" 
+          class="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-white/10 text-white placeholder-slate-400 border border-white/15 rounded-xl focus:bg-slate-900/90 focus:outline-none focus:ring-2 focus:ring-[#dc2626]/50 focus:border-[#dc2626] transition"
         />
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
     
-    <!-- Filter Kategori & Counter -->
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-      <div class="flex gap-2 overflow-x-auto pb-1" id="categoryTabs">
-        <button data-cat="all" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-[#b91c1c] text-white shadow-xs transition">Semua Modul</button>
-        <button data-cat="finance" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/90 backdrop-blur-xs border border-slate-200 text-slate-700 hover:bg-white transition">Finance & Ops</button>
-        <button data-cat="general" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-semibold bg-white/90 backdrop-blur-xs border border-slate-200 text-slate-700 hover:bg-white transition">general</button>
+    <!-- Executive Welcome & Status Strip -->
+    <div class="mb-7 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-slate-900/85 via-slate-900/75 to-red-950/60 backdrop-blur-md border border-white/15 shadow-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/25 text-emerald-300 text-[11px] font-medium mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          Workspace Aktif • Site IPT
+        </div>
+        <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">Sistem Integrasi Keuangan & Operasional</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Akses terpusat aplikasi monitoring dokumen, invoice, aset, dan administrasi FAW.</p>
       </div>
-      <span id="appCount" class="text-xs font-semibold text-slate-600 bg-white/90 backdrop-blur-xs px-3 py-1 rounded-full border border-slate-200/80 shadow-2xs"></span>
+
+      <!-- Live Clock WITA -->
+      <div class="flex sm:flex-col items-baseline sm:items-end justify-between border-t sm:border-t-0 pt-3 sm:pt-0 border-white/10 shrink-0">
+        <div id="liveClock" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight tabular-nums">--:--</div>
+        <div id="liveDate" class="text-[11px] text-slate-300/90 font-medium">Memuat tanggal...</div>
+      </div>
     </div>
 
-    <!-- Grid Kartu Aplikasi (4 Kolom di Desktop, 2 Kolom di HP) -->
-    <div id="appList" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-      <div class="col-span-full text-center py-12 text-sm text-slate-500">Memuat daftar aplikasi...</div>
+    <!-- Filter Bar & Counter -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <div class="flex gap-2 overflow-x-auto pb-1" id="categoryTabs">
+        <button data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#b91c1c] to-[#dc2626] text-white shadow-lg shadow-red-900/30 ring-1 ring-red-400/30 transition">
+          Semua Modul
+        </button>
+        <button data-cat="finance" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 backdrop-blur-md border border-white/15 text-slate-200 hover:bg-white/20 transition">
+          Finance & Ops
+        </button>
+        <button data-cat="general" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 backdrop-blur-md border border-white/15 text-slate-200 hover:bg-white/20 transition">
+          General
+        </button>
+      </div>
+
+      <span id="appCount" class="text-xs font-semibold text-slate-200 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+        0 Aplikasi
+      </span>
+    </div>
+
+    <!-- Grid Kartu Aplikasi (4 Kolom Desktop, 2 Kolom HP) -->
+    <div id="appList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div class="col-span-full text-center py-12 text-sm text-slate-300">Memuat daftar aplikasi...</div>
     </div>
 
   </main>
 
   <!-- Footer -->
-  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 text-center text-xs font-medium text-slate-600">
-    © <span id="year"></span> • SINERGI App Launcher • SCM-FAW AMM IPT
+  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+    <div>© <span id="year"></span> • <span class="text-slate-200 font-medium">SINERGI Workspace</span> — PT Antareja Mahada Makmur</div>
+    <div>SCM-FAW Dept • Jobsite IPT</div>
   </footer>
 
   <script>
@@ -84,6 +122,36 @@
     const catButtons = document.querySelectorAll(".cat-btn");
     const appCountEl = document.getElementById("appCount");
 
+    // Shortcut keyboard "/" untuk langsung fokus ke pencarian
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "/" && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    // Jam Real-Time Zona WITA (Asia/Makassar)
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("id-ID", {
+        timeZone: "Asia/Makassar",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      }).replace(/\./g, ":");
+      const dateStr = now.toLocaleDateString("id-ID", {
+        timeZone: "Asia/Makassar",
+        weekday: "long",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+      document.getElementById("liveClock").textContent = `${timeStr} WITA`;
+      document.getElementById("liveDate").textContent = dateStr;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
     async function loadApps() {
       try {
         const response = await fetch(`./apps.json?v=${Date.now()}`);
@@ -92,7 +160,7 @@
         renderApps();
       } catch (err) {
         appListEl.innerHTML = `
-          <div class="col-span-full text-center py-8 px-4 rounded-xl bg-red-50/95 border border-red-200 text-xs text-red-600">
+          <div class="col-span-full text-center py-8 px-4 rounded-2xl bg-red-950/80 border border-red-500/30 text-xs text-red-200">
             Gagal memuat data aplikasi. Pastikan file <b>apps.json</b> valid.
           </div>`;
       }
@@ -101,42 +169,56 @@
     function renderApps() {
       const keyword = searchInput.value.toLowerCase();
       const filtered = APPS_DATA.filter(app => {
-        const matchCat = currentCategory === "all" || app.category === currentCategory;
+        const matchCat = currentCategory === "all" || app.category.toLowerCase() === currentCategory.toLowerCase();
         const matchText = app.name.toLowerCase().includes(keyword) || (app.desc && app.desc.toLowerCase().includes(keyword));
         return matchCat && matchText;
       });
 
-      appCountEl.textContent = `${filtered.length} Aplikasi`;
+      appCountEl.textContent = `${filtered.length} Aplikasi Tersedia`;
 
       if (filtered.length === 0) {
-        appListEl.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-slate-500 bg-white/80 rounded-xl">Tidak ada aplikasi yang cocok.</div>`;
+        appListEl.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-slate-300 bg-white/5 backdrop-blur-md rounded-2xl border border-white/10">Tidak ada aplikasi yang sesuai dengan pencarian.</div>`;
         return;
       }
 
       appListEl.innerHTML = filtered.map(app => {
         const visualContent = app.image
-          ? `<img src="${app.image}" alt="${app.name}" class="w-16 h-16 sm:w-20 sm:h-20 object-contain group-hover:scale-105 transition-transform duration-200" />`
-          : `<div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-50/90 group-hover:bg-red-50 border border-slate-200/70 group-hover:border-red-200 text-slate-700 group-hover:text-[#b91c1c] flex items-center justify-center group-hover:scale-105 transition-all duration-200">
-               <i data-lucide="${app.icon || 'app-window'}" class="w-8 h-8 sm:w-9 sm:h-9 stroke-[1.75]"></i>
+          ? `<img src="${app.image}" alt="${app.name}" class="w-14 h-14 object-contain group-hover:scale-110 transition-transform duration-300" />`
+          : `<div class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200/70 group-hover:from-red-50 group-hover:to-red-100/80 border border-slate-200/80 group-hover:border-red-200 text-slate-700 group-hover:text-[#b91c1c] flex items-center justify-center group-hover:scale-105 transition-all duration-300 shadow-2xs">
+               <i data-lucide="${app.icon || 'layers'}" class="w-6 h-6 stroke-[2]"></i>
              </div>`;
 
         return `
-          <a href="${app.url}" target="_blank" rel="noopener noreferrer" title="${app.desc || app.name}"
-             class="group relative flex flex-col items-center justify-center text-center bg-white/92 backdrop-blur-md border border-white/80 ring-1 ring-slate-200/80 rounded-xl p-6 sm:p-7 min-h-[175px] shadow-sm hover:bg-white hover:ring-[#b91c1c]/60 hover:shadow-lg hover:shadow-slate-900/10 hover:-translate-y-0.5 transition-all duration-200">
+          <a href="${app.url}" target="_blank" rel="noopener noreferrer"
+             class="group relative overflow-hidden flex flex-col justify-between bg-white/95 hover:bg-white rounded-2xl p-5 min-h-[185px] shadow-xl shadow-slate-950/25 border border-white/60 hover:border-red-400/60 hover:-translate-y-1 transition-all duration-300">
             
-            ${app.badge ? `
-              <span class="absolute top-3 right-3 px-2 py-0.5 text-[10px] font-semibold rounded-md bg-red-50 text-[#b91c1c] border border-red-100">
-                ${app.badge}
-              </span>
-            ` : ""}
+            <!-- Garis Aksen Merah di Atas Kartu saat Hover -->
+            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#b91c1c] to-[#ef4444] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-            <div class="mb-4 flex items-center justify-center">
+            <!-- Baris Atas: Ikon + Badge -->
+            <div class="flex items-start justify-between gap-2 mb-4">
               ${visualContent}
+              <div class="flex items-center gap-1.5">
+                ${app.badge ? `
+                  <span class="px-2.5 py-0.5 text-[10px] font-bold tracking-wide uppercase rounded-full bg-red-50 text-[#b91c1c] border border-red-200/80">
+                    ${app.badge}
+                  </span>
+                ` : ""}
+                <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-[#b91c1c] text-slate-400 group-hover:text-white flex items-center justify-center transition-colors duration-200">
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
             </div>
 
-            <h2 class="text-xs sm:text-sm font-semibold text-slate-800 group-hover:text-[#b91c1c] transition line-clamp-2">
-              ${app.name}
-            </h2>
+            <!-- Baris Bawah: Judul & Deskripsi -->
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 group-hover:text-[#b91c1c] transition-colors line-clamp-1">
+                ${app.name}
+              </h3>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+                ${app.desc || "Buka modul aplikasi workspace"}
+              </p>
+            </div>
           </a>
         `;
       }).join("");
@@ -149,11 +231,9 @@
     catButtons.forEach(btn => {
       btn.addEventListener("click", () => {
         catButtons.forEach(b => {
-          b.classList.remove("bg-[#b91c1c]", "text-white", "shadow-xs");
-          b.classList.add("bg-white/90", "border", "border-slate-200", "text-slate-700");
+          b.className = "cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white/10 backdrop-blur-md border border-white/15 text-slate-200 hover:bg-white/20 transition";
         });
-        btn.classList.remove("bg-white/90", "border", "border-slate-200", "text-slate-700");
-        btn.classList.add("bg-[#b91c1c]", "text-white", "shadow-xs");
+        btn.className = "cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-[#b91c1c] to-[#dc2626] text-white shadow-lg shadow-red-900/30 ring-1 ring-red-400/30 transition";
         currentCategory = btn.dataset.cat;
         renderApps();
       });

@@ -3,17 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8fa" />
+  <meta name="description" content="SINERGI — SCM-FAW Enterprise Portal AMM" />
   <title>SINERGI | SCM-FAW Enterprise Portal</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --amm-red: #b52b35;
+      --amm-red-dark: #92232c;
+      --navy: #243247;
+      --navy-deep: #172235;
+      --ink: #253247;
+      --muted: #64748b;
+      --line: rgba(148, 163, 184, .24);
+      --surface: rgba(255, 255, 255, .92);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
+      min-height: 100vh;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f8fafc;
-      /* Background putih lembut transparan agar foto gedung AMM IPT tetap cerah natural */
-      background-image: 
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.72), rgba(241, 245, 249, 0.82)),
+      color: var(--ink);
+      background-color: #f3f5f7;
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(248, 249, 251, .74) 0%,
+          rgba(244, 246, 249, .79) 48%,
+          rgba(239, 242, 246, .86) 100%
+        ),
         url('./bg-warehouse.jpg');
       background-size: cover;
       background-position: center 20%;
@@ -21,95 +47,345 @@
       background-repeat: no-repeat;
     }
 
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(71, 85, 105, 0.4); border-radius: 99px; }
+    ::selection { background: var(--amm-red); color: #fff; }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(226, 232, 240, .55); }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, .42);
+      border-radius: 999px;
+    }
+
+    .topbar {
+      background: rgba(255, 255, 255, .84);
+      border-bottom: 1px solid rgba(203, 213, 225, .65);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, .035);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    .brand-mark {
+      background: linear-gradient(145deg, #c83a43 0%, #a9232d 62%, #841d27 100%);
+      box-shadow: 0 5px 12px rgba(181, 43, 53, .18), inset 0 1px 0 rgba(255,255,255,.24);
+    }
+
+    .search-shell {
+      background: rgba(255, 255, 255, .88);
+      border: 1px solid rgba(203, 213, 225, .9);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .search-shell:focus-within {
+      background: #fff;
+      border-color: rgba(181, 43, 53, .55);
+      box-shadow: 0 0 0 3px rgba(181, 43, 53, .09);
+    }
+    .search-shell input { color: var(--ink); }
+    .search-shell input::placeholder { color: #94a3b8; }
+
+    .hero-glass {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(112deg, rgba(255,255,255,.87), rgba(246,248,251,.75) 58%, rgba(255,255,255,.80));
+      border: 1px solid rgba(255,255,255,.86);
+      box-shadow:
+        0 18px 42px rgba(31, 45, 66, .10),
+        inset 0 1px 0 rgba(255,255,255,.95);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+    .hero-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, #c83a43, #92232c);
+      opacity: .9;
+    }
+    .hero-glass::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: 9%;
+      top: -190px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.42);
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    .status-pill {
+      background: rgba(16, 135, 91, .08);
+      color: #16805b;
+      border: 1px solid rgba(16, 135, 91, .15);
+    }
+
+    .clock-panel {
+      border-left: 1px solid rgba(148, 163, 184, .28);
+    }
+
+    .cat-btn {
+      color: #526176;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(203,213,225,.8);
+      box-shadow: 0 2px 7px rgba(15,23,42,.025);
+      transition: all .2s ease;
+      white-space: nowrap;
+    }
+    .cat-btn:hover {
+      color: var(--navy);
+      background: #fff;
+      border-color: rgba(148,163,184,.6);
+      transform: translateY(-1px);
+    }
+    .cat-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, #bd343d, #a9232d);
+      border-color: rgba(169,35,45,.9);
+      box-shadow: 0 5px 13px rgba(181,43,53,.17);
+    }
+
+    .count-pill {
+      color: #526176;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(203,213,225,.82);
+    }
+
+    .app-card {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      min-height: 188px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 21px;
+      border: 1px solid rgba(215, 222, 231, .95);
+      border-radius: 19px;
+      background: rgba(255,255,255,.94);
+      box-shadow:
+        0 7px 20px rgba(31,45,66,.055),
+        0 1px 2px rgba(31,45,66,.035),
+        inset 0 1px 0 rgba(255,255,255,.98);
+      text-decoration: none;
+      transition:
+        transform .24s ease,
+        box-shadow .24s ease,
+        border-color .24s ease,
+        background .24s ease;
+    }
+    .app-card::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 150px;
+      height: 150px;
+      right: -85px;
+      bottom: -100px;
+      border-radius: 50%;
+      background: rgba(181,43,53,.035);
+      transition: transform .3s ease, background .3s ease;
+    }
+    .app-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,.99);
+      border-color: rgba(181,43,53,.28);
+      box-shadow:
+        0 15px 32px rgba(31,45,66,.10),
+        0 4px 9px rgba(31,45,66,.045);
+    }
+    .app-card:hover::before {
+      transform: scale(1.35);
+      background: rgba(181,43,53,.055);
+    }
+
+    .app-icon {
+      display: flex;
+      width: 49px;
+      height: 49px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e7ebf0;
+      border-radius: 14px;
+      color: var(--amm-red);
+      background: linear-gradient(145deg, #f8f9fb, #eef1f5);
+      box-shadow: inset 0 1px 0 #fff;
+      transition: all .24s ease;
+    }
+    .app-card:hover .app-icon {
+      color: #fff;
+      border-color: var(--amm-red);
+      background: linear-gradient(145deg, #c13a43, #a9232d);
+      box-shadow: 0 5px 12px rgba(181,43,53,.17);
+    }
+    .app-card:hover .app-icon img { filter: brightness(0) invert(1); }
+
+    .app-badge {
+      padding: 5px 9px;
+      color: #8f3c43;
+      background: #fbf0f1;
+      border: 1px solid #f0d9dc;
+      border-radius: 999px;
+      font-size: 9px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+    }
+
+    .app-arrow {
+      display: flex;
+      width: 29px;
+      height: 29px;
+      align-items: center;
+      justify-content: center;
+      color: #8491a3;
+      background: #f3f5f8;
+      border: 1px solid #e9edf2;
+      border-radius: 50%;
+      transition: all .2s ease;
+    }
+    .app-card:hover .app-arrow {
+      color: #fff;
+      background: var(--amm-red);
+      border-color: var(--amm-red);
+      transform: translate(2px, -2px);
+    }
+
+    .app-title {
+      color: #263449;
+      transition: color .2s ease;
+    }
+    .app-card:hover .app-title { color: var(--amm-red-dark); }
+
+    .app-description { color: #718096; }
+
+    .empty-state {
+      color: #64748b;
+      background: rgba(255,255,255,.84);
+      border: 1px dashed rgba(148,163,184,.55);
+      border-radius: 18px;
+    }
+
+    .footer {
+      color: #64748b;
+      border-color: rgba(148,163,184,.32);
+    }
+
+    @media (max-width: 640px) {
+      body { background-attachment: scroll; }
+      .hero-glass { border-radius: 18px; }
+      .clock-panel {
+        border-left: 0;
+        border-top: 1px solid rgba(148,163,184,.28);
+      }
+      .app-card { min-height: 174px; padding: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen text-slate-900 flex flex-col antialiased selection:bg-[#b91c1c] selection:text-white">
 
-  <!-- Top Navigation Bar (Putih Bersih dengan Aksen Merah) -->
-  <header class="bg-white/90 backdrop-blur-xl border-b border-slate-200/90 sticky top-0 z-20 shadow-xs">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      
-      <!-- Brand Identity -->
-      <div class="flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#dc2626] via-[#b91c1c] to-[#7f1d1d] text-white flex items-center justify-center text-xs font-extrabold shadow-md shadow-red-600/25 tracking-wider">
+<body class="min-h-screen flex flex-col antialiased">
+  <!-- Header / identitas portal -->
+  <header class="topbar sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5 shrink-0">
+        <div class="brand-mark w-10 h-10 rounded-xl text-white flex items-center justify-center text-xs font-extrabold tracking-wider">
           AMM
         </div>
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base font-extrabold text-slate-900 tracking-tight leading-none">SINERGI</h1>
-            <span class="px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-slate-900 text-white rounded">Portal</span>
+            <span class="px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-[#243247] text-white rounded-md">Portal</span>
           </div>
-          <p class="text-[11px] text-slate-600 font-medium mt-1 hidden sm:block">SCM-FAW Dept • Jobsite Indonesia Pratama Tabang</p>
+          <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium mt-1 hidden sm:block">
+            SCM-FAW Dept • Jobsite Indonesia Pratama Tabang
+          </p>
         </div>
       </div>
 
-      <!-- Search Bar Kontras -->
-      <div class="relative w-full max-w-xs sm:max-w-sm">
-        <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-        <input 
-          type="text" 
-          id="searchInput" 
-          placeholder="Cari aplikasi atau fungsi... (Tekan /)" 
-          class="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-slate-900 text-white placeholder-slate-400 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#dc2626] focus:border-[#dc2626] shadow-xs transition"
+      <!-- Pencarian aplikasi: shortcut "/" tetap aktif -->
+      <div class="search-shell relative w-full max-w-xs sm:max-w-sm rounded-xl">
+        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input
+          type="text"
+          id="searchInput"
+          aria-label="Cari aplikasi"
+          placeholder="Cari aplikasi atau fungsi... (Tekan /)"
+          class="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-transparent rounded-xl focus:outline-none transition"
         />
       </div>
     </div>
   </header>
 
-  <!-- Main Workspace -->
   <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
-    
-    <!-- Executive Banner Gelap Elegan di Atas Background Putih -->
-    <div class="mb-7 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-[#450a0a] text-white shadow-xl shadow-slate-900/20 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div>
-        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-emerald-300 text-[11px] font-semibold mb-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+    <!-- Hero glass banner -->
+    <section class="hero-glass mb-8 p-5 sm:p-6 rounded-[22px] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="relative z-[1] min-w-0">
+        <div class="status-pill inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
           Workspace Aktif • Site IPT
         </div>
-        <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">Sistem Integrasi Keuangan & Operasional</h2>
-        <p class="text-xs sm:text-sm text-slate-300 mt-0.5">Akses terpusat aplikasi monitoring dokumen, invoice, aset, dan administrasi FAW.</p>
+        <h2 class="text-lg sm:text-[21px] font-extrabold text-[#243247] tracking-tight">
+          Sistem Integrasi Keuangan &amp; Operasional
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed max-w-2xl">
+          Akses terpusat aplikasi monitoring dokumen, invoice, aset, dan administrasi FAW.
+        </p>
       </div>
 
-      <!-- Live Clock WITA -->
-      <div class="flex sm:flex-col items-baseline sm:items-end justify-between border-t sm:border-t-0 pt-3 sm:pt-0 border-white/15 shrink-0">
-        <div id="liveClock" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight tabular-nums">--:--</div>
-        <div id="liveDate" class="text-[11px] text-slate-300 font-medium">Memuat tanggal...</div>
+      <!-- Jam real-time WITA -->
+      <div class="clock-panel relative z-[1] flex sm:flex-col items-baseline sm:items-end justify-between sm:justify-center gap-2 sm:gap-0 sm:pl-6 pt-3 sm:pt-0 shrink-0">
+        <div id="liveClock" class="text-xl sm:text-[25px] font-extrabold text-[#243247] tracking-tight tabular-nums">
+          --:--:-- WITA
+        </div>
+        <div id="liveDate" class="text-[10px] sm:text-[11px] text-slate-500 font-semibold">
+          Memuat tanggal...
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Filter Bar & Counter -->
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-      <div class="flex gap-2 overflow-x-auto pb-1" id="categoryTabs">
-        <button data-cat="all" class="cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#b91c1c] to-[#dc2626] text-white shadow-md shadow-red-600/25 transition">
+    <!-- Filter kategori dan jumlah aplikasi -->
+    <section class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div class="flex gap-2 overflow-x-auto pb-1" id="categoryTabs" aria-label="Filter kategori">
+        <button type="button" data-cat="all" aria-pressed="true" class="cat-btn active px-4 py-2.5 rounded-xl text-xs font-bold">
           Semua Modul
         </button>
-        <button data-cat="finance" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-200 border border-slate-700/80 hover:bg-slate-800 shadow-xs transition">
-          Finance & Ops
+        <button type="button" data-cat="finance" aria-pressed="false" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-semibold">
+          Finance &amp; Ops
         </button>
-        <button data-cat="general" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-200 border border-slate-700/80 hover:bg-slate-800 shadow-xs transition">
+        <button type="button" data-cat="general" aria-pressed="false" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-semibold">
           General
         </button>
       </div>
 
-      <span id="appCount" class="text-xs font-bold text-white bg-slate-900/90 px-3.5 py-1.5 rounded-full border border-slate-700/80 shadow-xs">
-        0 Aplikasi
+      <span id="appCount" class="count-pill px-3.5 py-2 rounded-full text-[11px] font-bold">
+        Memuat aplikasi...
       </span>
-    </div>
+    </section>
 
-    <!-- Grid Kartu Aplikasi (Dark Slate Cards di Atas Background Putih) -->
-    <div id="appList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-      <div class="col-span-full text-center py-12 text-sm font-medium text-slate-700">Memuat daftar aplikasi...</div>
-    </div>
-
+    <!-- Daftar aplikasi dari apps.json -->
+    <section aria-label="Daftar aplikasi">
+      <div id="appList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="col-span-full text-center py-12 text-sm font-medium text-slate-500">
+          Memuat daftar aplikasi...
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 mt-4 border-t border-slate-300/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold text-slate-700">
-    <div>© <span id="year"></span> • <span class="text-slate-950 font-bold">SINERGI Workspace</span> — PT Antareja Mahada Makmur</div>
-    <div class="text-slate-600">SCM-FAW Dept • Jobsite IPT</div>
+  <footer class="footer max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 mt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] sm:text-xs font-semibold">
+    <div>© <span id="year"></span> • <span class="text-slate-800 font-extrabold">SINERGI Workspace</span> — PT Antareja Mahada Makmur</div>
+    <div>SCM-FAW Dept • Jobsite IPT</div>
   </footer>
 
   <script>
@@ -121,23 +397,38 @@
     const catButtons = document.querySelectorAll(".cat-btn");
     const appCountEl = document.getElementById("appCount");
 
-    // Shortcut keyboard "/" untuk langsung fokus ke pencarian
+    // Shortcut keyboard "/" untuk langsung fokus ke pencarian.
     document.addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement !== searchInput) {
+      const target = e.target;
+      const isTyping = target && (
+        target.tagName === "INPUT" ||
+        target.tagName === "TEXTAREA" ||
+        target.isContentEditable
+      );
+
+      if (e.key === "/" && !isTyping && document.activeElement !== searchInput) {
         e.preventDefault();
         searchInput.focus();
       }
+
+      if (e.key === "Escape" && document.activeElement === searchInput) {
+        searchInput.value = "";
+        searchInput.blur();
+        renderApps();
+      }
     });
 
-    // Jam Real-Time Zona WITA (Asia/Makassar)
+    // Jam real-time zona WITA (Asia/Makassar).
     function updateClock() {
       const now = new Date();
+
       const timeStr = now.toLocaleTimeString("id-ID", {
         timeZone: "Asia/Makassar",
         hour: "2-digit",
         minute: "2-digit",
         second: "2-digit"
       }).replace(/\./g, ":");
+
       const dateStr = now.toLocaleDateString("id-ID", {
         timeZone: "Asia/Makassar",
         weekday: "long",
@@ -145,76 +436,90 @@
         month: "short",
         year: "numeric"
       });
+
       document.getElementById("liveClock").textContent = `${timeStr} WITA`;
       document.getElementById("liveDate").textContent = dateStr;
     }
+
     setInterval(updateClock, 1000);
     updateClock();
 
+    // Memuat daftar aplikasi dari file apps.json.
     async function loadApps() {
       try {
         const response = await fetch(`./apps.json?v=${Date.now()}`);
         if (!response.ok) throw new Error("Gagal memuat apps.json");
+
         APPS_DATA = await response.json();
         renderApps();
       } catch (err) {
+        console.error(err);
+        appCountEl.textContent = "Data tidak tersedia";
         appListEl.innerHTML = `
-          <div class="col-span-full text-center py-8 px-4 rounded-2xl bg-slate-900 border border-red-500/40 text-xs text-red-300">
-            Gagal memuat data aplikasi. Pastikan file <b>apps.json</b> valid.
+          <div class="col-span-full text-center py-8 px-4 rounded-2xl bg-white/90 border border-red-200 text-xs text-red-700 shadow-sm">
+            Gagal memuat data aplikasi. Pastikan file <b>apps.json</b> tersedia dan format JSON valid.
           </div>`;
       }
     }
 
+    // Render kartu dengan filter kategori dan pencarian.
     function renderApps() {
-      const keyword = searchInput.value.toLowerCase();
+      const keyword = searchInput.value.trim().toLowerCase();
+
       const filtered = APPS_DATA.filter(app => {
-        const matchCat = currentCategory === "all" || app.category.toLowerCase() === currentCategory.toLowerCase();
-        const matchText = app.name.toLowerCase().includes(keyword) || (app.desc && app.desc.toLowerCase().includes(keyword));
+        const appCategory = (app.category || "").toLowerCase();
+        const appName = (app.name || "").toLowerCase();
+        const appDesc = (app.desc || "").toLowerCase();
+
+        const matchCat =
+          currentCategory === "all" ||
+          appCategory === currentCategory.toLowerCase();
+
+        const matchText =
+          appName.includes(keyword) ||
+          appDesc.includes(keyword);
+
         return matchCat && matchText;
       });
 
       appCountEl.textContent = `${filtered.length} Aplikasi Tersedia`;
 
       if (filtered.length === 0) {
-        appListEl.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-slate-200 bg-slate-900/90 rounded-2xl border border-slate-700">Tidak ada aplikasi yang sesuai dengan pencarian.</div>`;
+        appListEl.innerHTML = `
+          <div class="empty-state col-span-full text-center py-12 px-4 text-sm font-medium">
+            Tidak ada aplikasi yang sesuai dengan pencarian.
+          </div>`;
         return;
       }
 
       appListEl.innerHTML = filtered.map(app => {
         const visualContent = app.image
-          ? `<img src="${app.image}" alt="${app.name}" class="w-14 h-14 object-contain group-hover:scale-110 transition-transform duration-300" />`
-          : `<div class="w-12 h-12 rounded-xl bg-gradient-to-br from-slate-800 to-slate-950 group-hover:from-[#b91c1c] group-hover:to-[#dc2626] border border-slate-700 group-hover:border-red-400/50 text-red-400 group-hover:text-white flex items-center justify-center group-hover:scale-105 transition-all duration-300 shadow-inner">
-               <i data-lucide="${app.icon || 'layers'}" class="w-6 h-6 stroke-[2]"></i>
+          ? `<div class="app-icon"><img src="${app.image}" alt="" class="w-8 h-8 object-contain transition-transform duration-300 group-hover:scale-110" /></div>`
+          : `<div class="app-icon">
+               <i data-lucide="${app.icon || 'layers'}" class="w-6 h-6 stroke-[1.9]"></i>
              </div>`;
 
         return `
           <a href="${app.url}" target="_blank" rel="noopener noreferrer"
-             class="group relative overflow-hidden flex flex-col justify-between bg-slate-900/95 hover:bg-slate-950 backdrop-blur-md rounded-2xl p-5 min-h-[185px] shadow-lg shadow-slate-900/15 hover:shadow-2xl hover:shadow-red-950/25 border border-slate-800 hover:border-red-500/70 hover:-translate-y-1 transition-all duration-300">
-            
-            <!-- Garis Aksen Merah di Atas Kartu -->
-            <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#b91c1c] via-[#ef4444] to-[#b91c1c] opacity-60 group-hover:opacity-100 transition-opacity duration-300"></div>
+             class="app-card group"
+             aria-label="Buka aplikasi ${app.name || "aplikasi"}">
 
-            <!-- Baris Atas: Ikon + Badge -->
-            <div class="flex items-start justify-between gap-2 mb-4">
+            <div class="flex items-start justify-between gap-3 mb-5">
               ${visualContent}
-              <div class="flex items-center gap-1.5">
-                ${app.badge ? `
-                  <span class="px-2.5 py-0.5 text-[10px] font-bold tracking-wide uppercase rounded-full bg-red-500/15 text-red-300 border border-red-400/30">
-                    ${app.badge}
-                  </span>
-                ` : ""}
-                <span class="w-7 h-7 rounded-full bg-slate-800 group-hover:bg-[#dc2626] text-slate-400 group-hover:text-white flex items-center justify-center transition-colors duration-200">
+
+              <div class="flex items-center gap-2">
+                ${app.badge ? `<span class="app-badge">${app.badge}</span>` : ""}
+                <span class="app-arrow">
                   <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </span>
               </div>
             </div>
 
-            <!-- Baris Bawah: Judul & Deskripsi -->
             <div>
-              <h3 class="text-sm sm:text-base font-bold text-white group-hover:text-red-400 transition-colors line-clamp-1">
-                ${app.name}
+              <h3 class="app-title text-sm sm:text-[15px] font-extrabold tracking-tight line-clamp-1">
+                ${app.name || "Tanpa Nama"}
               </h3>
-              <p class="text-xs text-slate-300/90 mt-1 line-clamp-2 leading-relaxed">
+              <p class="app-description text-xs mt-1.5 line-clamp-2 leading-relaxed">
                 ${app.desc || "Buka modul aplikasi workspace"}
               </p>
             </div>
@@ -222,23 +527,34 @@
         `;
       }).join("");
 
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
+    // Pencarian langsung saat pengguna mengetik.
     searchInput.addEventListener("input", renderApps);
 
+    // Filter kategori.
     catButtons.forEach(btn => {
       btn.addEventListener("click", () => {
-        catButtons.forEach(b => {
-          b.className = "cat-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-200 border border-slate-700/80 hover:bg-slate-800 shadow-xs transition";
+        catButtons.forEach(button => {
+          button.classList.remove("active");
+          button.classList.remove("font-bold");
+          button.classList.add("font-semibold");
+          button.setAttribute("aria-pressed", "false");
         });
-        btn.className = "cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-[#b91c1c] to-[#dc2626] text-white shadow-md shadow-red-600/25 transition";
+
+        btn.classList.add("active", "font-bold");
+        btn.classList.remove("font-semibold");
+        btn.setAttribute("aria-pressed", "true");
+
         currentCategory = btn.dataset.cat;
         renderApps();
       });
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Inisialisasi portal.
     loadApps();
   </script>
 </body>

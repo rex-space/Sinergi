@@ -28,14 +28,14 @@
     "desc": "",
     "url": "https://script.google.com/a/macros/amm.id/s/AKfycbxtajqFinHPkLFooaaQy7toDZl8vZOuzhlblUJ9m6iMkMvKKuXNqH-RjCesZGJMG0pi/exec",
     "category": "finance",
-    "icon": "file-speadsheet",
-    "badge": ""
+    "icon": "Package",
+    "badge": "AppScript"
   },
   {
     "name": "Monitoring RINL",
     "desc": "Monitoring RINL",
     "url": "https://script.google.com/macros/s/AKfycbzk00P1c8Nu2vqMnWlIzDfeGvuMNdyAGXT4eWLtphs6PHCVts_3jKZG95mucKcoE4rrvg/exec",
-    "category": "personal",
+    "category": "finance",
     "icon": "file-spreadsheet",
     "badge": "AppScript"
   }

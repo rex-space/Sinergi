@@ -1,0 +1,42 @@
+[
+  {
+    "name": "DI-INGATIN",
+    "desc": "Due-date Information & Invoice Notification Gateway for Accounting Time-limit & Internal Navigation",
+    "url": "https://script.google.com/a/macros/amm.id/s/AKfycbw2QVnZ2eKZ7M_xc7CfyM52xVEYK7LMivfB8DEwS8UGRlyaE6QABa3_5OXrr7FjG74B/exec",
+    "category": "file-spreadsheet",
+    "icon": "layers",
+    "badge": "Core"
+  },
+  {
+    "name": "SIKAD",
+    "desc": "Sistem Informasi Koreksi Absensi Digital",
+    "url": "https://script.google.com/macros/s/AKfycbyF1-SafCvpvCyixEqbBeFpMdfBtGd2LbsSpTJAs7y7IekZ-Lp5O7ftgmG3vDkJaf3LRQ/exec",
+    "category": "finance",
+    "icon": "activity",
+    "badge": "Live"
+  },
+  {
+    "name": "SIMBA IPT",
+    "desc": "Sistem Informasi & Manajemen Berita Acara",
+    "url": "https://script.google.com/macros/s/AKfycbx36fuVfPGq_wKLGAcneQNA9aeydAZxFDMScq5iyO-Vw0uobJ9IKpmvKZIqx1Fo5Wnl/exec",
+    "category": "finance",
+    "icon": "file-spreadsheet",
+    "badge": "AppScript"
+  },
+  {
+    "name": "AsetAMMan",
+    "desc": "",
+    "url": "https://script.google.com/a/macros/amm.id/s/AKfycbxtajqFinHPkLFooaaQy7toDZl8vZOuzhlblUJ9m6iMkMvKKuXNqH-RjCesZGJMG0pi/exec",
+    "category": "finance",
+    "icon": "file-speadsheet",
+    "badge": ""
+  },
+  {
+    "name": "Monitoring RINL",
+    "desc": "Monitoring RINL",
+    "url": "https://script.google.com/macros/s/AKfycbzk00P1c8Nu2vqMnWlIzDfeGvuMNdyAGXT4eWLtphs6PHCVts_3jKZG95mucKcoE4rrvg/exec",
+    "category": "personal",
+    "icon": "file-spreadsheet",
+    "badge": "AppScript"
+  }
+]

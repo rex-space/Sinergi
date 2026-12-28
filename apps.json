@@ -40,11 +40,18 @@
     "badge": "AppScript"
   },
   {
-    "name": "MoCA",
-    "desc": "Monitoring Cash Advance",
-    "url": "https://script.google.com/a/macros/amm.id/s/AKfycbwlO4bb3AWBU4_EH47rLbmEhWOzT8X_HyNP2_ZB6XWH5QLVdTdGekOPEZkgeCOPXblyEQ/exec",
+    "name": "TRUST",
+    "desc": "Treasury Unified System",
+    "url": "https://script.google.com/a/macros/amm.id/s/AKfycbyRZGVxhqN78_hzPhs5X1bEQFEldzs_bTzAlYcWzYJ1_hZBEg5lSaFVdUU4kTl1GUpZ/exec",
     "category": "finance",
     "icon": "wallet",
     "badge": "AppScript"
-  }
+  },
+  {
+    "name": "SI-TUNTAS",
+    "desc": "Sistem Tata Urus dan Administrasi Terpadu",
+    "url": "https://script.google.com/a/macros/amm.id/s/AKfycbxRuBX1cJKaEdrUdk6tBjNZcHEZvVA_VzF6b0pWRupTIuTRgUTB5iEZojFyzHeHfU0ckQ/exec",
+    "category": "finance",
+    "icon": "wallet",
+    "badge": "AppScript"
 ]

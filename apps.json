@@ -3,16 +3,16 @@
     "name": "DI-INGATIN",
     "desc": "Due-date Information & Invoice Notification Gateway for Accounting Time-limit & Internal Navigation",
     "url": "https://script.google.com/a/macros/amm.id/s/AKfycbw2QVnZ2eKZ7M_xc7CfyM52xVEYK7LMivfB8DEwS8UGRlyaE6QABa3_5OXrr7FjG74B/exec",
-    "category": "file-spreadsheet",
-    "icon": "layers",
+    "category": "finance",
+    "icon": "bell-ring",
     "badge": "Core"
   },
   {
     "name": "SIKAD",
     "desc": "Sistem Informasi Koreksi Absensi Digital",
     "url": "https://script.google.com/macros/s/AKfycbyF1-SafCvpvCyixEqbBeFpMdfBtGd2LbsSpTJAs7y7IekZ-Lp5O7ftgmG3vDkJaf3LRQ/exec",
-    "category": "finance",
-    "icon": "activity",
+    "category": "general",
+    "icon": "fingerprint",
     "badge": "Live"
   },
   {
@@ -20,20 +20,20 @@
     "desc": "Sistem Informasi & Manajemen Berita Acara",
     "url": "https://script.google.com/macros/s/AKfycbx36fuVfPGq_wKLGAcneQNA9aeydAZxFDMScq5iyO-Vw0uobJ9IKpmvKZIqx1Fo5Wnl/exec",
     "category": "finance",
-    "icon": "rocket",
+    "icon": "file-check-2",
     "badge": "AppScript"
   },
   {
     "name": "AsetAMMan",
-    "desc": "",
+    "desc": "Sistem Monitoring & Inventaris Aset Jobsite IPT",
     "url": "https://script.google.com/a/macros/amm.id/s/AKfycbxtajqFinHPkLFooaaQy7toDZl8vZOuzhlblUJ9m6iMkMvKKuXNqH-RjCesZGJMG0pi/exec",
     "category": "finance",
-    "icon": "Package",
+    "icon": "boxes",
     "badge": "AppScript"
   },
   {
     "name": "Monitoring RINL",
-    "desc": "Monitoring RINL",
+    "desc": "Monitoring Rekap Invoice Non Logistik",
     "url": "https://script.google.com/macros/s/AKfycbzk00P1c8Nu2vqMnWlIzDfeGvuMNdyAGXT4eWLtphs6PHCVts_3jKZG95mucKcoE4rrvg/exec",
     "category": "finance",
     "icon": "file-spreadsheet",
@@ -44,7 +44,7 @@
     "desc": "Treasury Unified System",
     "url": "https://script.google.com/a/macros/amm.id/s/AKfycbyRZGVxhqN78_hzPhs5X1bEQFEldzs_bTzAlYcWzYJ1_hZBEg5lSaFVdUU4kTl1GUpZ/exec",
     "category": "finance",
-    "icon": "wallet",
+    "icon": "landmark",
     "badge": "AppScript"
   },
   {
@@ -52,7 +52,7 @@
     "desc": "Sistem Tata Urus dan Administrasi Terpadu",
     "url": "https://script.google.com/a/macros/amm.id/s/AKfycbxRuBX1cJKaEdrUdk6tBjNZcHEZvVA_VzF6b0pWRupTIuTRgUTB5iEZojFyzHeHfU0ckQ/exec",
     "category": "finance",
-    "icon": "wallet",
+    "icon": "clipboard-check",
     "badge": "AppScript"
   }
 ]

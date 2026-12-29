@@ -1,555 +1,486 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f7f8fa" />
-  <meta name="description" content="SINERGI — SCM-FAW Enterprise Portal AMM" />
-  <title>SINERGI | SCM-FAW Enterprise Portal</title>
-  <link rel="icon" type="image/png" href="./logo-amm.png" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fa">
+<meta name="description" content="SINERGI — SCM-FAW Enterprise Portal AMM">
+<title>SINERGI | SCM-FAW Enterprise Portal</title>
+<link rel="icon" type="image/png" href="./logo-amm.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  --red: #b52b35;
+  --red-dark: #92232c;
+  --navy: #1d2b45;
+  --ink: #253247;
+  --muted: #64748b;
+  --line: rgba(148, 163, 184, .28);
+  --surface: rgba(255, 255, 255, .86);
+}
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--ink);
+  font-size: 13px;
+  min-height: 100vh;
+  background-color: #f3f5f7;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(248, 249, 251, .76) 0%,
+      rgba(244, 246, 249, .82) 48%,
+      rgba(239, 242, 246, .88) 100%
+    ),
+    url('./bg-warehouse.jpg');
+  background-size: cover;
+  background-position: center 20%;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
 
-    :root {
-      --amm-red: #b52b35;
-      --amm-red-dark: #92232c;
-      --navy: #243247;
-      --navy-deep: #172235;
-      --ink: #253247;
-      --muted: #64748b;
-      --line: rgba(148, 163, 184, .24);
-      --surface: rgba(255, 255, 255, .92);
-    }
+::selection { background: var(--red); color: #fff; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+svg.lucide { width: 18px; height: 18px; flex: none; }
 
-    * { box-sizing: border-box; }
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: rgba(226, 232, 240, .55); }
+::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, .42); border-radius: 999px; }
 
-    html { scroll-behavior: smooth; }
+.layout {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  min-height: 100vh;
+}
 
-    body {
-      min-height: 100vh;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: var(--ink);
-      background-color: #f3f5f7;
-      background-image:
-        linear-gradient(
-          180deg,
-          rgba(248, 249, 251, .74) 0%,
-          rgba(244, 246, 249, .79) 48%,
-          rgba(239, 242, 246, .86) 100%
-        ),
-        url('./bg-warehouse.jpg');
-      background-size: cover;
-      background-position: center 20%;
-      background-attachment: fixed;
-      background-repeat: no-repeat;
-    }
+/* Sidebar Glass */
+aside {
+  background: rgba(255, 255, 255, .86);
+  border-right: 1px solid rgba(203, 213, 225, .65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  z-index: 6;
+}
 
-    ::selection { background: var(--amm-red); color: #fff; }
+.brand {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-bottom: 1px solid rgba(203, 213, 225, .55);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+}
+.brand img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  background: #fff;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid rgba(203, 213, 225, .7);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, .05);
+}
 
-    ::-webkit-scrollbar { width: 7px; height: 7px; }
-    ::-webkit-scrollbar-track { background: rgba(226, 232, 240, .55); }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, .42);
-      border-radius: 999px;
-    }
+nav { padding: 12px 0; overflow-y: auto; }
+nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 20px 9px 48px;
+  font-weight: 500;
+  color: #475569;
+  transition: all .18s ease;
+}
+nav a.main {
+  padding-left: 20px;
+  height: 44px;
+  font-weight: 700;
+  color: var(--navy);
+  background: rgba(181, 43, 53, .08);
+  border-left: 3px solid var(--red);
+  margin-bottom: 6px;
+}
+nav a.main svg { color: var(--red); }
+nav a:hover, nav a.on {
+  color: var(--red);
+  background: rgba(181, 43, 53, .04);
+}
+nav a.on { font-weight: 700; }
 
-    .topbar {
-      background: rgba(255, 255, 255, .84);
-      border-bottom: 1px solid rgba(203, 213, 225, .65);
-      box-shadow: 0 4px 18px rgba(15, 23, 42, .035);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
+.foot {
+  margin-top: auto;
+  padding: 18px 20px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+  border-top: 1px solid rgba(203, 213, 225, .5);
+}
 
-    .search-shell {
-      background: rgba(255, 255, 255, .88);
-      border: 1px solid rgba(203, 213, 225, .9);
-      box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
-      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-    .search-shell:focus-within {
-      background: #fff;
-      border-color: rgba(181, 43, 53, .55);
-      box-shadow: 0 0 0 3px rgba(181, 43, 53, .09);
-    }
-    .search-shell input { color: var(--ink); }
-    .search-shell input::placeholder { color: #94a3b8; }
+/* Header Glass */
+header {
+  height: 70px;
+  background: rgba(255, 255, 255, .82);
+  border-bottom: 1px solid rgba(203, 213, 225, .65);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, .03);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 32px;
+}
 
-    .hero-glass {
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(112deg, rgba(255,255,255,.87), rgba(246,248,251,.75) 58%, rgba(255,255,255,.80));
-      border: 1px solid rgba(255,255,255,.86);
-      box-shadow:
-        0 18px 42px rgba(31, 45, 66, .10),
-        inset 0 1px 0 rgba(255,255,255,.95);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-    }
-    .hero-glass::before {
-      content: "";
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 4px;
-      background: linear-gradient(180deg, #c83a43, #92232c);
-      opacity: .9;
-    }
-    .hero-glass::after {
-      content: "";
-      position: absolute;
-      width: 260px;
-      height: 260px;
-      right: 9%;
-      top: -190px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.42);
-      filter: blur(2px);
-      pointer-events: none;
-    }
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(440px, 100%);
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid rgba(203, 213, 225, .95);
+  border-radius: 10px;
+  padding: 0 14px;
+  height: 38px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, .03);
+  transition: border-color .2s, box-shadow .2s;
+}
+.search:focus-within {
+  border-color: rgba(181, 43, 53, .6);
+  box-shadow: 0 0 0 3px rgba(181, 43, 53, .12);
+}
+.search svg { color: #94a3b8; }
+.search input { border: 0; outline: 0; width: 100%; background: none; }
+.search input::placeholder { color: #94a3b8; }
 
-    .status-pill {
-      background: rgba(16, 135, 91, .08);
-      color: #16805b;
-      border: 1px solid rgba(16, 135, 91, .15);
-    }
+.who {
+  text-align: right;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.who b { display: block; color: var(--navy); font-weight: 700; }
+.who span { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 500; }
 
-    .clock-panel {
-      border-left: 1px solid rgba(148, 163, 184, .28);
-    }
+/* Konten & Grid Kartu Baru */
+main { padding: 32px clamp(16px, 4vw, 52px) 60px; min-width: 0; }
+section { margin-bottom: 40px; scroll-margin-top: 90px; }
 
-    .cat-btn {
-      color: #526176;
-      background: rgba(255,255,255,.78);
-      border: 1px solid rgba(203,213,225,.8);
-      box-shadow: 0 2px 7px rgba(15,23,42,.025);
-      transition: all .2s ease;
-      white-space: nowrap;
-    }
-    .cat-btn:hover {
-      color: var(--navy);
-      background: #fff;
-      border-color: rgba(148,163,184,.6);
-      transform: translateY(-1px);
-    }
-    .cat-btn.active {
-      color: #fff;
-      background: linear-gradient(135deg, #bd343d, #a9232d);
-      border-color: rgba(169,35,45,.9);
-      box-shadow: 0 5px 13px rgba(181,43,53,.17);
-    }
+h2 { font-size: 14px; margin-bottom: 16px; }
+h2 button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: var(--navy);
+  padding: 4px 10px 4px 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .65);
+  border: 1px solid rgba(255, 255, 255, .85);
+  backdrop-filter: blur(8px);
+  transition: background .2s, color .2s;
+}
+h2 button:hover { background: rgba(255, 255, 255, .95); color: var(--red); }
+h2 button svg { color: var(--red); transition: transform .2s ease; }
 
-    .count-pill {
-      color: #526176;
-      background: rgba(255,255,255,.78);
-      border: 1px solid rgba(203,213,225,.82);
-    }
+.closed .grid { display: none; }
+.closed h2 svg { transform: rotate(180deg); }
 
-    .app-card {
-      position: relative;
-      isolation: isolate;
-      display: flex;
-      min-height: 188px;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      padding: 21px;
-      border: 1px solid rgba(215, 222, 231, .95);
-      border-radius: 19px;
-      background: rgba(255,255,255,.94);
-      box-shadow:
-        0 7px 20px rgba(31,45,66,.055),
-        0 1px 2px rgba(31,45,66,.035),
-        inset 0 1px 0 rgba(255,255,255,.98);
-      text-decoration: none;
-      transition:
-        transform .24s ease,
-        box-shadow .24s ease,
-        border-color .24s ease,
-        background .24s ease;
-    }
-    .app-card::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      width: 150px;
-      height: 150px;
-      right: -85px;
-      bottom: -100px;
-      border-radius: 50%;
-      background: rgba(181,43,53,.035);
-      transition: transform .3s ease, background .3s ease;
-    }
-    .app-card:hover {
-      transform: translateY(-4px);
-      background: rgba(255,255,255,.99);
-      border-color: rgba(181,43,53,.28);
-      box-shadow:
-        0 15px 32px rgba(31,45,66,.10),
-        0 4px 9px rgba(31,45,66,.045);
-    }
-    .app-card:hover::before {
-      transform: scale(1.35);
-      background: rgba(181,43,53,.055);
-    }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 134px);
+  gap: 18px;
+}
 
-    .app-icon {
-      display: flex;
-      width: 49px;
-      height: 49px;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid #e7ebf0;
-      border-radius: 14px;
-      color: var(--amm-red);
-      background: linear-gradient(145deg, #f8f9fb, #eef1f5);
-      box-shadow: inset 0 1px 0 #fff;
-      transition: all .24s ease;
-    }
-    .app-card:hover .app-icon {
-      color: #fff;
-      border-color: var(--amm-red);
-      background: linear-gradient(145deg, #c13a43, #a9232d);
-      box-shadow: 0 5px 12px rgba(181,43,53,.17);
-    }
-    .app-card:hover .app-icon img { filter: brightness(0) invert(1); }
+.card {
+  position: relative;
+  width: 134px;
+  height: 134px;
+  background: rgba(255, 255, 255, .94);
+  border: 1px solid rgba(215, 222, 231, .95);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(31, 45, 66, .06), inset 0 1px 0 #fff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  background: #fff;
+  border-color: rgba(181, 43, 53, .35);
+  box-shadow: 0 10px 24px rgba(31, 45, 66, .12);
+}
 
-    .app-badge {
-      padding: 5px 9px;
-      color: #8f3c43;
-      background: #fbf0f1;
-      border: 1px solid #f0d9dc;
-      border-radius: 999px;
-      font-size: 9px;
-      line-height: 1;
-      font-weight: 800;
-      letter-spacing: .045em;
-      text-transform: uppercase;
-    }
+.card > a {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 10px 10px;
+}
 
-    .app-arrow {
-      display: flex;
-      width: 29px;
-      height: 29px;
-      align-items: center;
-      justify-content: center;
-      color: #8491a3;
-      background: #f3f5f8;
-      border: 1px solid #e9edf2;
-      border-radius: 50%;
-      transition: all .2s ease;
-    }
-    .app-card:hover .app-arrow {
-      color: #fff;
-      background: var(--amm-red);
-      border-color: var(--amm-red);
-      transform: translate(2px, -2px);
-    }
+.logo {
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo img { max-width: 96px; max-height: 44px; object-fit: contain; }
+.logo svg.lucide { width: 36px; height: 36px; stroke-width: 1.8; }
 
-    .app-title {
-      color: #263449;
-      transition: color .2s ease;
-    }
-    .app-card:hover .app-title { color: var(--amm-red-dark); }
+.name {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--navy);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
 
-    .app-description { color: #718096; }
+.more {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  padding: 3px 4px;
+  color: #94a3b8;
+  border-radius: 6px;
+  transition: color .15s, background .15s;
+}
+.more:hover { color: var(--red); background: rgba(181, 43, 53, .08); }
 
-    .empty-state {
-      color: #64748b;
-      background: rgba(255,255,255,.84);
-      border: 1px dashed rgba(148,163,184,.55);
-      border-radius: 18px;
-    }
+.empty {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 12.5px;
+  background: rgba(255, 255, 255, .78);
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px dashed rgba(148, 163, 184, .55);
+}
 
-    .footer {
-      color: #64748b;
-      border-color: rgba(148,163,184,.32);
-    }
+/* Menu Popup */
+#menu {
+  position: absolute;
+  z-index: 20;
+  width: 240px;
+  background: rgba(255, 255, 255, .98);
+  border: 1px solid rgba(203, 213, 225, .9);
+  border-radius: 12px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, .16);
+  backdrop-filter: blur(12px);
+  padding: 14px;
+}
+#menu b { display: block; color: var(--navy); font-size: 13px; }
+#menu p { color: var(--muted); font-size: 11.5px; line-height: 1.5; margin: 4px 0 10px; }
+#menu button, #menu a {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 12px;
+  transition: background .15s, color .15s;
+}
+#menu button:hover, #menu a:hover {
+  color: var(--red);
+  background: rgba(181, 43, 53, .08);
+}
 
-    @media (max-width: 640px) {
-      body { background-attachment: scroll; }
-      .hero-glass { border-radius: 18px; }
-      .clock-panel {
-        border-left: 0;
-        border-top: 1px solid rgba(148, 163, 184, .28);
-      }
-      .app-card { min-height: 174px; padding: 18px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-        animation-duration: .01ms !important;
-      }
-    }
-  </style>
+@media (max-width: 720px) {
+  body { background-attachment: scroll; }
+  .layout { display: block; }
+  aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid rgba(203, 213, 225, .65); }
+  .brand { height: 58px; }
+  nav { display: flex; overflow-x: auto; white-space: nowrap; padding: 6px 8px; gap: 4px; }
+  nav a, nav a.main { padding: 0 14px; height: 36px; border-left: 0; margin-bottom: 0; border-radius: 8px; }
+  .foot, .who { display: none; }
+  header { padding: 0 16px; height: 62px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 12px; }
+  .card { width: auto; }
+}
+</style>
 </head>
-
-<body class="min-h-screen flex flex-col antialiased">
-  <!-- Header / identitas portal -->
-  <header class="topbar sticky top-0 z-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3.5 shrink-0">
-        <img src="./logo-amm.png" alt="Logo AMM" class="w-10 h-10 rounded-xl object-contain bg-white p-1 shadow-sm border border-slate-200/80" />
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base font-extrabold text-slate-900 tracking-tight leading-none">SINERGI</h1>
-            <span class="px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider bg-[#243247] text-white rounded-md">Portal</span>
-          </div>
-          <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium mt-1 hidden sm:block">
-            SCM-FAW Dept • Jobsite Indonesia Pratama Tabang
-          </p>
-        </div>
-      </div>
-
-      <!-- Pencarian aplikasi: shortcut "/" tetap aktif -->
-      <div class="search-shell relative w-full max-w-xs sm:max-w-sm rounded-xl">
-        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-        <input
-          type="text"
-          id="searchInput"
-          aria-label="Cari aplikasi"
-          placeholder="Cari aplikasi atau fungsi... (Tekan /)"
-          class="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-transparent rounded-xl focus:outline-none transition"
-        />
-      </div>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <img src="./logo-amm.png" alt="Logo AMM">
+      <span>SINERGI</span>
     </div>
-  </header>
+    <nav id="nav"></nav>
+    <div class="foot">
+      © <span id="year"></span> PT Antareja Mahada Makmur<br>
+      SCM-FAW Dept • Jobsite IPT
+    </div>
+  </aside>
 
-  <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
-    <!-- Hero glass banner -->
-    <section class="hero-glass mb-8 p-5 sm:p-6 rounded-[22px] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="relative z-[1] min-w-0">
-        <div class="status-pill inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold mb-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          Workspace Aktif • Site IPT
-        </div>
-        <h2 class="text-lg sm:text-[21px] font-extrabold text-[#243247] tracking-tight">
-          Sistem Integrasi Keuangan & Operasional
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed max-w-2xl">
-          Akses terpusat aplikasi monitoring dokumen, invoice, aset, dan administrasi FAW.
-        </p>
+  <div style="min-width:0">
+    <header>
+      <label class="search">
+        <i data-lucide="search"></i>
+        <input id="q" type="search" placeholder="Cari aplikasi (tekan /)" aria-label="Cari aplikasi">
+      </label>
+      <div class="who">
+        <b>SCM-FAW Dept</b>
+        <span id="clock"></span>
       </div>
+    </header>
+    <main id="main"><p class="empty">Memuat daftar aplikasi…</p></main>
+  </div>
+</div>
 
-      <!-- Jam real-time WITA -->
-      <div class="clock-panel relative z-[1] flex sm:flex-col items-baseline sm:items-end justify-between sm:justify-center gap-2 sm:gap-0 sm:pl-6 pt-3 sm:pt-0 shrink-0">
-        <div id="liveClock" class="text-xl sm:text-[25px] font-extrabold text-[#243247] tracking-tight tabular-nums">
-          --:--:-- WITA
-        </div>
-        <div id="liveDate" class="text-[10px] sm:text-[11px] text-slate-500 font-semibold">
-          Memuat tanggal...
-        </div>
-      </div>
-    </section>
+<div id="menu" hidden></div>
 
-    <!-- Filter kategori dan jumlah aplikasi -->
-    <section class="flex flex-wrap items-center justify-between gap-3 mb-5">
-      <div class="flex gap-2 overflow-x-auto pb-1" id="categoryTabs" aria-label="Filter kategori">
-        <button type="button" data-cat="all" aria-pressed="true" class="cat-btn active px-4 py-2.5 rounded-xl text-xs font-bold">
-          Semua Modul
-        </button>
-        <button type="button" data-cat="finance" aria-pressed="false" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-semibold">
-          Finance & Ops
-        </button>
-        <button type="button" data-cat="general" aria-pressed="false" class="cat-btn px-4 py-2.5 rounded-xl text-xs font-semibold">
-          General
-        </button>
-      </div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const load = k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
-      <span id="appCount" class="count-pill px-3.5 py-2 rounded-full text-[11px] font-bold">
-        Memuat aplikasi...
-      </span>
-    </section>
+const COLORS = ["#b52b35","#0b63ce","#0f7b5f","#c2540a","#6b3fa0","#1d2b45","#00838f","#9c2766"];
+const LABELS = { finance: "Finance & Ops", general: "General" };
+let apps = [];
+let favs = load("sinergi_fav"), recent = load("sinergi_recent"), closed = load("sinergi_closed");
 
-    <!-- Daftar aplikasi dari apps.json -->
-    <section aria-label="Daftar aplikasi">
-      <div id="appList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-        <div class="col-span-full text-center py-12 text-sm font-medium text-slate-500">
-          Memuat daftar aplikasi...
-        </div>
-      </div>
-    </section>
-  </main>
+const icons = () => window.lucide && lucide.createIcons();
+const sectionOf = a => a.section || LABELS[a.category] || a.category || "Lainnya";
 
-  <footer class="footer max-w-6xl w-full mx-auto px-4 sm:px-6 py-5 mt-4 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] sm:text-xs font-semibold">
-    <div>© <span id="year"></span> • <span class="text-slate-800 font-extrabold">SINERGI Workspace</span> — PT Antareja Mahada Makmur</div>
-    <div>SCM-FAW Dept • Jobsite IPT</div>
-  </footer>
+function card(a) {
+  const i = apps.indexOf(a);
+  const logo = a.image
+    ? `<img src="${esc(a.image)}" alt="">`
+    : `<span style="color:${COLORS[i % COLORS.length]}"><i data-lucide="${esc(a.icon || "layers")}"></i></span>`;
+  return `<div class="card">
+    <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" data-open="${i}" title="${esc(a.desc)}">
+      <span class="logo">${logo}</span>
+      <span class="name">${esc(a.name)}</span>
+    </a>
+    <button class="more" data-more="${i}" aria-label="Opsi ${esc(a.name)}"><i data-lucide="ellipsis"></i></button>
+  </div>`;
+}
 
-  <script>
-    let APPS_DATA = [];
-    let currentCategory = "all";
+function render() {
+  $("menu").hidden = true;
+  const q = $("q").value.trim().toLowerCase();
+  const byNames = list => list.map(n => apps.find(a => a.name === n)).filter(Boolean);
+  let groups;
 
-    const appListEl = document.getElementById("appList");
-    const searchInput = document.getElementById("searchInput");
-    const catButtons = document.querySelectorAll(".cat-btn");
-    const appCountEl = document.getElementById("appCount");
+  if (q) {
+    groups = [["hasil", "Hasil pencarian", apps.filter(a => `${a.name} ${a.desc}`.toLowerCase().includes(q))]];
+  } else {
+    const names = [...new Set(apps.map(sectionOf))];
+    groups = [
+      ["recent", "Terakhir dibuka", byNames(recent)],
+      ["fav", "Favorit", byNames(favs)],
+      ...names.map((n, i) => ["s" + i, n, apps.filter(a => sectionOf(a) === n)])
+    ];
+  }
 
-    // Shortcut keyboard "/" untuk langsung fokus ke pencarian.
-    document.addEventListener("keydown", (e) => {
-      const target = e.target;
-      const isTyping = target && (
-        target.tagName === "INPUT" ||
-        target.tagName === "TEXTAREA" ||
-        target.isContentEditable
-      );
+  const hint = {
+    recent: "Aplikasi yang Anda buka akan muncul di sini.",
+    fav: "Klik ••• pada kartu untuk menambahkan favorit.",
+    hasil: "Tidak ada aplikasi yang cocok."
+  };
 
-      if (e.key === "/" && !isTyping && document.activeElement !== searchInput) {
-        e.preventDefault();
-        searchInput.focus();
-      }
+  $("main").innerHTML = groups.map(([id, title, list]) => `
+    <section id="${id}" class="${!q && closed.includes(title) ? "closed" : ""}">
+      <h2><button data-toggle="${esc(title)}"><i data-lucide="circle-chevron-up"></i>${esc(title)}</button></h2>
+      <div class="grid">${list.map(card).join("") || `<p class="empty" style="grid-column:1/-1">${hint[id] || ""}</p>`}</div>
+    </section>`).join("");
 
-      if (e.key === "Escape" && document.activeElement === searchInput) {
-        searchInput.value = "";
-        searchInput.blur();
-        renderApps();
-      }
-    });
+  if (!q) {
+    $("nav").innerHTML = `<a class="main" href="#recent"><i data-lucide="house"></i>Aplikasi Saya</a>` +
+      groups.map(([id, title]) => `<a href="#${id}">${esc(title)}</a>`).join("");
+  }
+  icons();
+}
 
-    // Jam real-time zona WITA (Asia/Makassar).
-    function updateClock() {
-      const now = new Date();
+function opened(i) {
+  const n = apps[i].name;
+  recent = [n, ...recent.filter(x => x !== n)].slice(0, 6);
+  save("sinergi_recent", recent);
+  setTimeout(render, 100);
+}
 
-      const timeStr = now.toLocaleTimeString("id-ID", {
-        timeZone: "Asia/Makassar",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      }).replace(/\./g, ":");
+document.addEventListener("click", e => {
+  const t = s => e.target.closest(s);
+  const menu = $("menu");
 
-      const dateStr = now.toLocaleDateString("id-ID", {
-        timeZone: "Asia/Makassar",
-        weekday: "long",
-        day: "numeric",
-        month: "short",
-        year: "numeric"
-      });
+  if (t("[data-more]")) {
+    const btn = t("[data-more]"), i = +btn.dataset.more, a = apps[i], r = btn.getBoundingClientRect();
+    menu.innerHTML = `<b>${esc(a.name)}</b><p>${esc(a.desc)}</p>
+      <button data-fav="${i}">${favs.includes(a.name) ? "Hapus dari favorit" : "Tambah ke favorit"}</button>
+      <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" data-open="${i}">Buka aplikasi</a>`;
+    menu.hidden = false;
+    menu.style.top = r.bottom + scrollY + 4 + "px";
+    menu.style.left = Math.max(8, Math.min(r.left - 180, innerWidth - 252)) + "px";
+    return;
+  }
 
-      document.getElementById("liveClock").textContent = `${timeStr} WITA`;
-      document.getElementById("liveDate").textContent = dateStr;
-    }
+  if (t("[data-fav]")) {
+    const n = apps[+t("[data-fav]").dataset.fav].name;
+    favs = favs.includes(n) ? favs.filter(x => x !== n) : [...favs, n];
+    save("sinergi_fav", favs);
+    return render();
+  }
 
-    setInterval(updateClock, 1000);
-    updateClock();
+  if (t("[data-toggle]")) {
+    const n = t("[data-toggle]").dataset.toggle;
+    closed = closed.includes(n) ? closed.filter(x => x !== n) : [...closed, n];
+    save("sinergi_closed", closed);
+    return render();
+  }
 
-    // Memuat daftar aplikasi dari file apps.json.
-    async function loadApps() {
-      try {
-        const response = await fetch(`./apps.json?v=${Date.now()}`);
-        if (!response.ok) throw new Error("Gagal memuat apps.json");
+  if (t("[data-open]")) return opened(+t("[data-open]").dataset.open);
+  if (!t("#menu")) menu.hidden = true;
+});
 
-        APPS_DATA = await response.json();
-        renderApps();
-      } catch (err) {
-        console.error(err);
-        appCountEl.textContent = "Data tidak tersedia";
-        appListEl.innerHTML = `
-          <div class="col-span-full text-center py-8 px-4 rounded-2xl bg-white/90 border border-red-200 text-xs text-red-700 shadow-sm">
-            Gagal memuat data aplikasi. Pastikan file <b>apps.json</b> tersedia dan format JSON valid.
-          </div>`;
-      }
-    }
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); }
+  if (e.key === "Escape") { $("menu").hidden = true; $("q").value = ""; $("q").blur(); render(); }
+});
+$("q").addEventListener("input", render);
 
-    // Render kartu dengan filter kategori dan pencarian.
-    function renderApps() {
-      const keyword = searchInput.value.trim().toLowerCase();
+function tick() {
+  $("clock").textContent = new Date().toLocaleString("id-ID", {
+    timeZone: "Asia/Makassar",
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit"
+  }) + " WITA";
+}
+setInterval(tick, 1000);
+tick();
+$("year").textContent = new Date().getFullYear();
+icons();
 
-      const filtered = APPS_DATA.filter(app => {
-        const appCategory = (app.category || "").toLowerCase();
-        const appName = (app.name || "").toLowerCase();
-        const appDesc = (app.desc || "").toLowerCase();
-
-        const matchCat =
-          currentCategory === "all" ||
-          appCategory === currentCategory.toLowerCase();
-
-        const matchText =
-          appName.includes(keyword) ||
-          appDesc.includes(keyword);
-
-        return matchCat && matchText;
-      });
-
-      appCountEl.textContent = `${filtered.length} Aplikasi Tersedia`;
-
-      if (filtered.length === 0) {
-        appListEl.innerHTML = `
-          <div class="empty-state col-span-full text-center py-12 px-4 text-sm font-medium">
-            Tidak ada aplikasi yang sesuai dengan pencarian.
-          </div>`;
-        return;
-      }
-
-      appListEl.innerHTML = filtered.map(app => {
-        const visualContent = app.image
-          ? `<div class="app-icon"><img src="${app.image}" alt="" class="w-8 h-8 object-contain transition-transform duration-300 group-hover:scale-110" /></div>`
-          : `<div class="app-icon">
-               <i data-lucide="${app.icon || 'layers'}" class="w-6 h-6 stroke-[1.9]"></i>
-             </div>`;
-
-        return `
-          <a href="${app.url}" target="_blank" rel="noopener noreferrer"
-             class="app-card group"
-             aria-label="Buka aplikasi ${app.name || "aplikasi"}">
-
-            <div class="flex items-start justify-between gap-3 mb-5">
-              ${visualContent}
-
-              <div class="flex items-center gap-2">
-                ${app.badge ? `<span class="app-badge">${app.badge}</span>` : ""}
-                <span class="app-arrow">
-                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
-                </span>
-              </div>
-            </div>
-
-            <div>
-              <h3 class="app-title text-sm sm:text-[15px] font-extrabold tracking-tight line-clamp-1">
-                ${app.name || "Tanpa Nama"}
-              </h3>
-              <p class="app-description text-xs mt-1.5 line-clamp-2 leading-relaxed">
-                ${app.desc || "Buka modul aplikasi workspace"}
-              </p>
-            </div>
-          </a>
-        `;
-      }).join("");
-
-      if (window.lucide) lucide.createIcons();
-    }
-
-    // Pencarian langsung saat pengguna mengetik.
-    searchInput.addEventListener("input", renderApps);
-
-    // Filter kategori.
-    catButtons.forEach(btn => {
-      btn.addEventListener("click", () => {
-        catButtons.forEach(button => {
-          button.classList.remove("active");
-          button.classList.remove("font-bold");
-          button.classList.add("font-semibold");
-          button.setAttribute("aria-pressed", "false");
-        });
-
-        btn.classList.add("active", "font-bold");
-        btn.classList.remove("font-semibold");
-        btn.setAttribute("aria-pressed", "true");
-
-        currentCategory = btn.dataset.cat;
-        renderApps();
-      });
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Inisialisasi portal.
-    loadApps();
-  </script>
+fetch(`./apps.json?v=${Date.now()}`)
+  .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+  .then(d => { apps = d; render(); })
+  .catch(() => $("main").innerHTML = `<p class="empty">Gagal memuat apps.json. Pastikan file ada di folder yang sama, format JSON valid, dan halaman dibuka lewat web server.</p>`);
+</script>
 </body>
 </html>

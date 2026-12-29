@@ -60,7 +60,7 @@
     "desc": "Organized Reminder & Document Tracker",
     "url": "https://script.google.com/macros/s/AKfycby6nkwaLD8l9z9DExQUw1fnJvyFJHdN75lNt3RvWV6p8a9K_2IdpukiU2WLnY099zs5/exec",
     "category": "finance",
-    "icon": "orbit",
+    "image": "./logos/orbit.png",
     "badge": "AppScript"
   }
 ]

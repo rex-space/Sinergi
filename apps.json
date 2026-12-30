@@ -16,11 +16,11 @@
     "badge": "Live"
   },
   {
-    "name": "SIMBA IPT",
+    "name": "SIMBA",
     "desc": "Sistem Informasi & Manajemen Berita Acara",
     "url": "https://script.google.com/macros/s/AKfycbx36fuVfPGq_wKLGAcneQNA9aeydAZxFDMScq5iyO-Vw0uobJ9IKpmvKZIqx1Fo5Wnl/exec",
     "category": "finance",
-    "icon": "file-check-2",
+    "image": "SIMBA.webp",
     "badge": "AppScript"
   },
   {

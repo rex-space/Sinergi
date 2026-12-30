@@ -179,7 +179,7 @@ header {
 .who b { display: block; color: var(--navy); font-weight: 700; }
 .who span { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 500; }
 
-/* Konten & Grid Kartu Baru */
+/* Konten & Grid Kartu */
 main { padding: 32px clamp(16px, 4vw, 52px) 60px; min-width: 0; }
 section { margin-bottom: 40px; scroll-margin-top: 90px; }
 
@@ -292,7 +292,7 @@ h2 button svg { color: var(--red); transition: transform .2s ease; }
 }
 #menu b { display: block; color: var(--navy); font-size: 13px; }
 #menu p { color: var(--muted); font-size: 11.5px; line-height: 1.5; margin: 4px 0 10px; }
-#menu button, #menu a {
+#menu a {
   display: block;
   width: 100%;
   text-align: left;
@@ -302,7 +302,7 @@ h2 button svg { color: var(--red); transition: transform .2s ease; }
   font-size: 12px;
   transition: background .15s, color .15s;
 }
-#menu button:hover, #menu a:hover {
+#menu a:hover {
   color: var(--red);
   background: rgba(181, 43, 53, .08);
 }
@@ -361,7 +361,7 @@ const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } cat
 const COLORS = ["#b52b35","#0b63ce","#0f7b5f","#c2540a","#6b3fa0","#1d2b45","#00838f","#9c2766"];
 const LABELS = { finance: "Finance & Ops", general: "General" };
 let apps = [];
-let favs = load("sinergi_fav"), recent = load("sinergi_recent"), closed = load("sinergi_closed");
+let closed = load("sinergi_closed");
 
 const icons = () => window.lucide && lucide.createIcons();
 const sectionOf = a => a.section || LABELS[a.category] || a.category || "Lainnya";
@@ -372,7 +372,7 @@ function card(a) {
     ? `<img src="${esc(a.image)}" alt="">`
     : `<span style="color:${COLORS[i % COLORS.length]}"><i data-lucide="${esc(a.icon || "layers")}"></i></span>`;
   return `<div class="card">
-    <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" data-open="${i}" title="${esc(a.desc)}">
+    <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" title="${esc(a.desc)}">
       <span class="logo">${logo}</span>
       <span class="name">${esc(a.name)}</span>
     </a>
@@ -383,44 +383,27 @@ function card(a) {
 function render() {
   $("menu").hidden = true;
   const q = $("q").value.trim().toLowerCase();
-  const byNames = list => list.map(n => apps.find(a => a.name === n)).filter(Boolean);
   let groups;
 
   if (q) {
     groups = [["hasil", "Hasil pencarian", apps.filter(a => `${a.name} ${a.desc}`.toLowerCase().includes(q))]];
   } else {
     const names = [...new Set(apps.map(sectionOf))];
-    groups = [
-      ["recent", "Terakhir dibuka", byNames(recent)],
-      ["fav", "Favorit", byNames(favs)],
-      ...names.map((n, i) => ["s" + i, n, apps.filter(a => sectionOf(a) === n)])
-    ];
+    groups = names.map((n, i) => ["s" + i, n, apps.filter(a => sectionOf(a) === n)]);
   }
-
-  const hint = {
-    recent: "Aplikasi yang Anda buka akan muncul di sini.",
-    fav: "Klik ••• pada kartu untuk menambahkan favorit.",
-    hasil: "Tidak ada aplikasi yang cocok."
-  };
 
   $("main").innerHTML = groups.map(([id, title, list]) => `
     <section id="${id}" class="${!q && closed.includes(title) ? "closed" : ""}">
       <h2><button data-toggle="${esc(title)}"><i data-lucide="circle-chevron-up"></i>${esc(title)}</button></h2>
-      <div class="grid">${list.map(card).join("") || `<p class="empty" style="grid-column:1/-1">${hint[id] || ""}</p>`}</div>
+      <div class="grid">${list.map(card).join("") || `<p class="empty" style="grid-column:1/-1">Tidak ada aplikasi yang cocok.</p>`}</div>
     </section>`).join("");
 
   if (!q) {
-    $("nav").innerHTML = `<a class="main" href="#recent"><i data-lucide="house"></i>Aplikasi Saya</a>` +
+    const firstId = groups.length ? groups[0][0] : "main";
+    $("nav").innerHTML = `<a class="main" href="#${firstId}"><i data-lucide="house"></i>Aplikasi Saya</a>` +
       groups.map(([id, title]) => `<a href="#${id}">${esc(title)}</a>`).join("");
   }
   icons();
-}
-
-function opened(i) {
-  const n = apps[i].name;
-  recent = [n, ...recent.filter(x => x !== n)].slice(0, 6);
-  save("sinergi_recent", recent);
-  setTimeout(render, 100);
 }
 
 document.addEventListener("click", e => {
@@ -430,19 +413,11 @@ document.addEventListener("click", e => {
   if (t("[data-more]")) {
     const btn = t("[data-more]"), i = +btn.dataset.more, a = apps[i], r = btn.getBoundingClientRect();
     menu.innerHTML = `<b>${esc(a.name)}</b><p>${esc(a.desc)}</p>
-      <button data-fav="${i}">${favs.includes(a.name) ? "Hapus dari favorit" : "Tambah ke favorit"}</button>
-      <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" data-open="${i}">Buka aplikasi</a>`;
+      <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">Buka aplikasi</a>`;
     menu.hidden = false;
     menu.style.top = r.bottom + scrollY + 4 + "px";
     menu.style.left = Math.max(8, Math.min(r.left - 180, innerWidth - 252)) + "px";
     return;
-  }
-
-  if (t("[data-fav]")) {
-    const n = apps[+t("[data-fav]").dataset.fav].name;
-    favs = favs.includes(n) ? favs.filter(x => x !== n) : [...favs, n];
-    save("sinergi_fav", favs);
-    return render();
   }
 
   if (t("[data-toggle]")) {
@@ -452,7 +427,6 @@ document.addEventListener("click", e => {
     return render();
   }
 
-  if (t("[data-open]")) return opened(+t("[data-open]").dataset.open);
   if (!t("#menu")) menu.hidden = true;
 });
 
